@@ -1,0 +1,61 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.txt
+bin/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Django stuff
+*.log
+local_settings.py
+db.sqlite3
+media/
+static_collected/ # If using collectstatic to a separate directory not tracked by Git
+
+# Testing
+.coverage
+.tox/
+htmlcov/
+
+# Celery beat schedule file
+celerybeat-schedule
+
+# Other
+*.sublime-project
+*.sublime-workspace

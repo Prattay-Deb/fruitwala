@@ -1,0 +1,569 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+Home - FruitWala
+{% endblock title %} 
+
+{% block content %}
+<!-- Clean Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8 mx-auto text-center">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="title-highlight">Fresh Fruits</span><br>
+            at Your Doorstep
+          </h1>
+          <p class="hero-subtitle">
+            Order premium-quality fruits online and have them delivered straight to your home. 
+            Experience the true taste of nature!
+          </p>
+          <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary btn-lg me-3">
+              <i class="fas fa-shopping-bag me-2"></i>Shop Now
+            </a>
+            <a href="/about" class="btn btn-outline-success btn-lg">
+              <i class="fas fa-info-circle me-2"></i>Learn More
+            </a>
+          </div>
+          <div class="hero-features">
+            <div class="feature-item">
+              <i class="fas fa-truck text-success"></i>
+              <span>Free Delivery</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-leaf text-success"></i>
+              <span>100% Fresh</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-shield-alt text-success"></i>
+              <span>Quality Guaranteed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}
+
+{% block body %} 
+{% load static %}
+
+<!-- Messages Section -->
+    {% for message in messages %}
+<div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
+      <strong>{{message}}</strong>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+
+<!-- Products Section -->
+<section id="portfolio" class="products-section py-5">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header text-center mb-5">
+      <h2 class="section-title">Our Fresh Fruit Selection</h2>
+      <p class="section-subtitle">
+        Explore our handpicked selection of organic fruits.<br>
+        Click 'Add to Cart' to enjoy your favorites anytime.
+      </p>
+      <div class="title-decoration"></div>
+    </div>
+
+    {% for product, range, nSlides in allProds %}
+    <!-- Category Header -->
+    <div class="category-header mb-4">
+      <h3 class="category-title">
+        <i class="fas fa-seedling me-2"></i>
+      {{product.0.category|title}}
+    </h3>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-4 mb-5">
+      {% for i in product %}
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="product-card">
+          <div class="product-image-container">
+            <img src="/media/{{i.image}}" class="product-image" alt="{{i.product_name}}" />
+            <div class="product-overlay">
+              <a href="/media/{{i.image}}" class="btn btn-light btn-sm view-btn" data-bs-toggle="modal" data-bs-target="#imageModal">
+                <i class="fas fa-eye"></i>
+              </a>
+            </div>
+            <div class="product-badge">
+              <span class="badge bg-success">Fresh</span>
+            </div>
+          </div>
+          
+          <div class="product-content">
+            <h5 class="product-name" id="namepr{{i.id}}">{{i.product_name}}</h5>
+            <p class="product-description">{{i.desc|slice:"0:60"}}...</p>
+            
+            <div class="product-price">
+              <span class="price-label">Price:</span>
+              <span class="price-value" id="pricepr{{i.id}}">{{i.price}} Tk/{{i.unit}}</span>
+            </div>
+            
+            <div class="product-actions">
+            <span id="divpr{{i.id}}" class="divpr">
+                <button id="pr{{i.id}}" class="btn btn-primary cart-btn">
+                  <i class="fas fa-cart-plus me-2"></i>Add to Cart
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="imageModalLabel">Product Image</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="" class="img-fluid" id="modalImage" alt="Product Image">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+  /* Hero Section Styles */
+  .hero-section {
+    padding: 120px 0 80px;
+    position: relative;
+  }
+
+  .hero-content {
+    color: #000000;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    font-family: 'Poppins', sans-serif;
+    color: #28a745 !important;
+    text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+  }
+
+  .title-highlight {
+    color: #28a745;
+    text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: #000000;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    background: rgba(40, 167, 69, 0.1);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(40, 167, 69, 0.2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: inline-block;
+    width: auto;
+  }
+
+  .hero-buttons {
+    margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    border: none;
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+  }
+
+  .btn-outline-success {
+    border: 2px solid #28a745;
+    color: #28a745;
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-success:hover {
+    background: #28a745;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .hero-features {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 700;
+    color: #000000;
+    font-size: 1rem;
+    padding: 10px 18px;
+    background: rgba(40, 167, 69, 0.1);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(40, 167, 69, 0.2);
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+  }
+
+  .feature-item:hover {
+    transform: translateY(-2px);
+    background: rgba(40, 167, 69, 0.15);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+  }
+
+  .feature-item i {
+    font-size: 1.3rem;
+    color: #28a745;
+  }
+
+  /* Section Styles */
+  .products-section {
+    background: #f8f9fa;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .section-subtitle {
+    font-size: 1.2rem;
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .title-decoration {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(45deg, #28a745, #20c997);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+
+  /* Category Header */
+  .category-header {
+    text-align: center;
+    margin: 3rem 0 2rem;
+  }
+
+  .category-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #28a745;
+    background: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Product Card Styles */
+  .product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  }
+
+  .product-image-container {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.1);
+  }
+
+  .product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .product-card:hover .product-overlay {
+    opacity: 1;
+  }
+
+  .view-btn {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+  }
+
+  .product-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .product-description {
+    color: #6c757d;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+  }
+
+  .product-price {
+    margin-bottom: 1.5rem;
+  }
+
+  .price-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+  }
+
+  .price-value {
+    color: #e67e22;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-left: 0.5rem;
+  }
+
+  .cart-btn {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+
+  .cart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.1rem;
+    }
+    
+    .hero-features {
+      justify-content: center;
+    }
+    
+    
+    .section-title {
+      font-size: 2.2rem;
+    }
+    
+    .category-title {
+      font-size: 1.5rem;
+      padding: 0.8rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .hero-buttons {
+      text-align: center;
+    }
+    
+    .btn-lg {
+      padding: 10px 20px;
+      font-size: 1rem;
+    }
+    
+    .hero-features {
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+  }
+</style>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.3.1.js" integrity="sha256-2Kok7MbOyxpgUVvAk/HJ2jigOSYS2auK4Pfzbm7uH60=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+ 
+<script>
+  // Cart functionality
+  if (localStorage.getItem('cart') == null) {
+      var cart = {};
+  } else {
+      cart = JSON.parse(localStorage.getItem('cart'));
+      updateCart(cart);
+  }
+
+  // Add to cart functionality
+  $('.divpr').on('click', 'button.cart-btn', function() {
+      var idstr = this.id.toString();
+      console.log(idstr)
+      if (cart[idstr] != undefined) {
+          qty = cart[idstr][0] + 1;
+      } else {
+          qty = 1;
+          name = document.getElementById('name' + idstr).innerHTML;
+          price = document.getElementById('price' + idstr).innerHTML;
+          cart[idstr] = [qty, name, price];
+      }
+      updateCart(cart);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      document.getElementById('cart').innerHTML = Object.keys(cart).length;
+      console.log( Object.keys(cart).length)
+  });
+
+  // Popover functionality
+  $('#popcart').popover();
+  updatePopover(cart);
+
+  function updatePopover(cart) {
+      console.log('we are inside update popover');
+      var popStr = "";
+      var popStr = popStr + "<h5>Cart Items</h5> <div class='mx-2 my-2'>";
+      var i = 1;
+      for (var item in cart) {
+          popStr = popStr + "<b>" + i + "</b>. ";
+          popStr = popStr + document.getElementById('name' + item).innerHTML.slice(0, 19) + "..." + "<b>" +cart[item][0] + "</b>"+ " Qty"  + '<br>';
+          i = i + 1;
+      }
+      popStr = popStr + "</div> <a href='/checkout'><button class='btn btn-success' id='clearCart'>Checkout</button></a>  <button class='btn btn-dark' onclick='clearCart()' id='clearCart'>Clear Cart</button>"
+      document.getElementById('popcart').setAttribute('data-content', popStr);
+  }
+
+  function clearCart() {
+      cart = JSON.parse(localStorage.getItem('cart'));
+      for (var item in cart) {
+          document.getElementById('div' + item).innerHTML = '<button id="' + item + '" class="btn btn-primary cart-btn"><i class="fas fa-cart-plus me-2"></i>Add to Cart</button>'
+      }
+      localStorage.clear();
+      cart = {};
+      updateCart(cart);
+  }
+
+  function updateCart(cart) {
+      var sum = 0;
+      for (var item in cart) {
+          sum = sum + cart[item][0];
+          document.getElementById('div' + item).innerHTML = "<button id='minus" + item + "' class='btn btn-success minus'>-</button> <span id='val" + item + "'>" + cart[item][0] + "</span> <button id='plus" + item + "' class='btn btn-success plus'> + </button>";
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      document.getElementById('cart').innerHTML = sum;
+      console.log(cart);
+      updatePopover(cart);
+  }
+
+  // Plus/Minus button functionality
+  $('.divpr').on("click", "button.minus", function() {
+      a = this.id.slice(7, );
+      cart['pr' + a][0] = cart['pr' + a][0] - 1;
+      cart['pr' + a][0] = Math.max(0, cart['pr' + a][0]);
+      document.getElementById('valpr' + a).innerHTML = cart['pr' + a][0];
+      updateCart(cart);
+  })
+
+  $('.divpr').on("click", "button.plus", function() {
+      a = this.id.slice(6, );
+      cart['pr' + a][0] = cart['pr' + a][0] + 1;
+      document.getElementById('valpr' + a).innerHTML = cart['pr' + a][0];
+      updateCart(cart);
+  })
+
+  // Smooth scrolling for anchor links
+  $('a[href*="#"]').on('click', function(e) {
+      e.preventDefault();
+      $('html, body').animate({
+          scrollTop: $($(this).attr('href')).offset().top - 100
+      }, 1000);
+  });
+
+  // Image modal functionality
+  $('.view-btn').on('click', function(e) {
+      e.preventDefault();
+      var imageSrc = $(this).attr('href');
+      $('#modalImage').attr('src', imageSrc);
+  });
+</script>
+{% endblock body %}

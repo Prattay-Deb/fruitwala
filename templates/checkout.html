@@ -1,0 +1,447 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - FruitWala{% endblock title %}
+{% block cover_img %}
+{% endblock cover_img %}
+{% block body %}
+{% load static %}
+
+<!-- Checkout Hero Section -->
+<div class="checkout-hero bg-success text-white py-3 mb-3 mt-8">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-9">
+                <h2 class="fw-bold mb-0">Secure Checkout</h2>
+                <p class="small mb-0">
+                    <i class="fas fa-shield-alt me-2"></i> Safe and secure payment
+                </p>
+            </div>
+            <div class="col-md-3 text-md-end">
+                <div class="eco-badge p-2 d-inline-block">
+                    <i class="fas fa-leaf"></i>
+                    <span class="ms-2">Plastic-free Packaging</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-4">
+    {% for message in messages %}
+    <div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
+        <strong>{{message}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+
+    <!-- Checkout Progress -->
+    <div class="checkout-progress mb-4">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="progress-step active">
+                    <div class="step-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="step-text">
+                        <h5 class="mb-0">Review Order</h5>
+                        <small>Step 1</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="progress-step">
+                    <div class="step-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="step-text">
+                        <h5 class="mb-0">Shipping Details</h5>
+                        <small>Step 2</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+       
+       
+    <!-- Order Review Section -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="order-review-section card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">
+                        <i class="fas fa-shopping-basket text-success me-2"></i>Your Order
+                    </h3>
+                    <div class="order-items">
+                        <ul class="list-group list-group-flush" id="items">
+                        </ul>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <button id="clearCartBtn" class="btn btn-outline-danger">
+                            <i class="fas fa-trash-alt me-2"></i>Clear Cart
+                        </button>
+                        <div class="order-total">
+                            <span class="text-muted me-2">Total:</span>
+                            <span class="h4 mb-0">BDT <span id="totalprice"></span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Form -->
+            <div class="shipping-form-section card border-0 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">
+                        <i class="fas fa-map-marker-alt text-success me-2"></i>Shipping Details
+                    </h3>
+                    <form method="post" action="/checkout/" class="row g-3">
+                        {% csrf_token %}
+                        <input type="hidden" name="itemsJson" id="itemsJson">
+                        <input type="hidden" id="amt" name="amt">
+                        
+                        <!-- Name and Email -->
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                                <label for="name">Full Name</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Email" value="{{user.email}}" required>
+                                <label for="email">Email Address</label>
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="col-md-12">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="address1" name="address1" placeholder="Address Line 1" required>
+                                <label for="address1">Street Address</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="address2" name="address2" placeholder="Address Line 2">
+                                <label for="address2">Apartment, Suite, etc. (optional)</label>
+                            </div>
+                        </div>
+
+                        <!-- City, Post Code, Phone -->
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="city" name="city" placeholder="City" required>
+                                <label for="city">City</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input type="number" class="form-control" id="zip_code" name="zip_code" placeholder="Post Code" required>
+                                <label for="zip_code">Post Code</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="Phone Number" required>
+                                <label for="phone">Phone Number</label>
+                            </div>
+                        </div>
+
+                        <!-- Order Button -->
+                        <div class="col-12 mt-4">
+                            <button id="btn" type="submit" class="btn btn-success btn-lg w-100">
+                                <i class="fas fa-check-circle me-2"></i>Place Order
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="col-lg-4">
+            <div class="order-summary-sidebar card border-0 shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">Order Summary</h4>
+                    <div class="summary-item d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>BDT <span id="subtotal"></span></span>
+                    </div>
+                    <div class="summary-item d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <span class="text-success">Free</span>
+                    </div>
+                    <hr>
+                    <div class="summary-item d-flex justify-content-between mb-3">
+                        <strong>Total</strong>
+                        <strong>BDT <span id="summary-total"></span></strong>
+                    </div>
+                    <div class="delivery-info">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-truck text-success me-2"></i>
+                            <span>Expected delivery: 24-48 hours</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-shield-alt text-success me-2"></i>
+                            <span>Secure checkout with SSL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   <script src="https://code.jquery.com/jquery-3.3.1.js"
+ integrity="sha256-2Kok7MbOyxpgUVvAk/HJ2jigOSYS2auK4Pfzbm7uH60="
+ crossorigin="anonymous"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+<script>
+if (localStorage.getItem('cart') == null) {
+   var cart = {};
+} else {
+   cart = JSON.parse(localStorage.getItem('cart'));
+}
+console.log(cart);
+var sum = 0;
+var totalPrice = 0;
+if ($.isEmptyObject(cart)) {
+   //if object is empty
+   mystr = `<div class='alert alert-warning' role='alert'>Your cart is empty! Please add some items to your cart before checking out.</div>`;
+   $('#items').append(mystr);
+   // Disable Place Order button
+   document.getElementById('btn').disabled = true;
+   document.getElementById('btn').classList.add('btn-secondary');
+   document.getElementById('btn').classList.remove('btn-success');
+} else {
+   for (item in cart) {
+       let name = cart[item][1];
+       let qty = cart[item][0];
+       let rawPrice = cart[item][2];
+       // Extract numeric price value
+       let numericPrice = parseInt(rawPrice.split(' ')[0]);
+       sum = sum + qty;
+       totalPrice = totalPrice + (qty * numericPrice);
+
+       // Extract unit from price string (e.g., "Tk/piece" or "Tk/dozen")
+       let unit = rawPrice.split(' ').slice(1).join(' ');
+       
+       mystr = `<li class="list-group-item">
+                   <div class="d-flex justify-content-between align-items-start">
+                       <div class="ms-2 me-auto">
+                           <div class="fw-bold text-success">${name}</div>
+                           <div class="text-muted">
+                               <small>Unit Price: BDT ${numericPrice} ${unit}</small>
+                           </div>
+                       </div>
+                       <div class="text-end">
+                           <span class="badge bg-success rounded-pill mb-2">Qty: ${qty}</span>
+                           <div class="fw-bold">BDT ${qty * numericPrice}</div>
+                       </div>
+                   </div>
+               </li>`
+       $('#items').append(mystr);
+   }
+    document.getElementById('totalprice').innerHTML = totalPrice;
+    // Enable Place Order button
+    document.getElementById('btn').disabled = false;
+    document.getElementById('btn').classList.add('btn-success');
+    document.getElementById('btn').classList.remove('btn-secondary');
+}
+// Update hidden fields and totals
+$('#itemsJson').val(JSON.stringify(cart));
+document.getElementById("amt").value = totalPrice;
+document.getElementById('subtotal').innerHTML = totalPrice;
+document.getElementById('summary-total').innerHTML = totalPrice;
+
+// Update cart count in navbar
+if (document.getElementById('cart')) {
+    document.getElementById('cart').innerHTML = sum;
+}
+
+// Clear cart functionality
+document.getElementById('clearCartBtn').onclick = function() {
+    if (confirm('Are you sure you want to clear your cart?')) {
+        localStorage.removeItem('cart');
+        $('#items').html('<div class="alert alert-warning" role="alert">' +
+            '<i class="fas fa-shopping-cart me-2"></i>' +
+            'Your cart is empty! Please add some items to your cart before checking out.' +
+            '</div>');
+        
+        // Update cart indicator
+        if (document.getElementById('cart')) {
+            document.getElementById('cart').innerHTML = 0;
+        }
+        
+        // Reset totals
+        document.getElementById('totalprice').innerHTML = 0;
+        document.getElementById('subtotal').innerHTML = 0;
+        document.getElementById('summary-total').innerHTML = 0;
+        $('#itemsJson').val('{}');
+        
+        // Disable order button
+        document.getElementById('btn').disabled = true;
+        document.getElementById('btn').classList.add('btn-secondary');
+        document.getElementById('btn').classList.remove('btn-success');
+    }
+};
+</script>
+
+{% if thank %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        alert('Thanks for ordering with us. Your order is {{id}}. Use it to track your order using our order tracker');
+        localStorage.clear();
+        document.location = "/";
+    });
+</script>
+{% endif %}
+
+<style>
+    /* Checkout Hero Section */
+    .checkout-hero {
+        background: linear-gradient(45deg, #28a745, #34ce57);
+        position: relative;
+        z-index: 1;
+    }
+
+    .eco-badge {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+    }
+
+    /* Progress Steps */
+    .checkout-progress {
+        padding: 20px 0;
+    }
+
+    .progress-step {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .progress-step.active {
+        background: #e8f5e9;
+    }
+
+    .step-icon {
+        width: 50px;
+        height: 50px;
+        background: #28a745;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        color: white;
+    }
+
+    .progress-step.active .step-icon {
+        background: #1e7e34;
+    }
+
+    /* Form Styling */
+    .form-floating > .form-control:focus,
+    .form-floating > .form-control:not(:placeholder-shown) {
+        padding-top: 1.625rem;
+        padding-bottom: 0.625rem;
+    }
+
+    .form-floating > .form-control:-webkit-autofill {
+        padding-top: 1.625rem;
+        padding-bottom: 0.625rem;
+    }
+
+    .form-floating > .form-control {
+        padding: 1rem 0.75rem;
+    }
+
+    .form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+
+    /* Order Summary */
+    .order-summary-sidebar {
+        background: #f8f9fa;
+        position: sticky;
+        top: 20px;
+        z-index: 0;
+    }
+
+    .summary-item {
+        font-size: 1.1rem;
+    }
+
+    .delivery-info {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #dee2e6;
+        font-size: 0.9rem;
+    }
+
+    /* Cards and Shadows */
+    .card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .shadow-sm {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+    }
+
+    /* List Items */
+    .list-group-item {
+        border: none;
+        border-bottom: 1px solid #dee2e6;
+        padding: 1rem;
+    }
+
+    .list-group-item:last-child {
+        border-bottom: none;
+    }
+
+    /* Buttons */
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+
+    .btn-outline-danger {
+        color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .btn-outline-danger:hover {
+        color: #fff;
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .progress-step {
+            margin-bottom: 15px;
+        }
+
+        .order-summary-sidebar {
+            position: static !important;
+            margin-top: 20px;
+        }
+    }
+</style>
+{% endblock body %}

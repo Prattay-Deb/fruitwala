@@ -1,0 +1,537 @@
+{% extends 'base.html' %}
+{% block title %}About Us - FruitWala{% endblock title %}
+
+{% block cover_img %}
+{% endblock cover_img %}
+{% block body %}
+
+<!-- About Us Hero Section -->
+<div class="container-fluid bg-success text-white py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Welcome to FruitWala</h1>
+                <p class="lead text-white fs-5 fw-normal mb-4" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Your trusted source for fresh, quality fruits delivered right to your doorstep.</p>
+            </div>
+            <div class="col-lg-6">
+                <img src="/static/images/image1.jpg" alt="Fresh Fruits" class="img-fluid rounded-3 shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="my-5">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-lg-5 mb-4">
+                <div class="story-content">
+                    <h2 class="text-success mb-4 position-relative">Our Story
+                        <span class="title-underline"></span>
+                    </h2>
+                    <p class="lead mb-4">Founded in 2023, FruitWala began with a simple mission: to make fresh, quality fruits accessible to everyone in Bangladesh. What started as a small local fruit stand has grown into a trusted online destination for fruit lovers across the country.</p>
+                    <div class="story-img mt-4">
+                        <img src="/static/images/image2.jpg" alt="Our Journey" class="img-fluid rounded-3 shadow-lg">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="timeline-container">
+                    <div class="timeline">
+                    <!-- 2023 -->
+                    <div class="timeline-item" data-year="2023">
+                        <div class="timeline-content">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-info">
+                                <h4 class="mb-3 text-success">The Beginning</h4>
+                                <p>Started as a local fruit stand in Rajshahi, bringing fresh fruits to our local community.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 2024 -->
+                    <div class="timeline-item" data-year="2024">
+                        <div class="timeline-content">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-info">
+                                <h4 class="mb-3 text-success">Digital Transformation</h4>
+                                <p>Launched our online delivery platform, making it easier for customers to order fresh fruits from home.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 2025 -->
+                    <div class="timeline-item" data-year="2025">
+                        <div class="timeline-content">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-info">
+                                <h4 class="mb-3 text-success">Growing Together</h4>
+                                <p>Expanded to multiple cities across Bangladesh, serving more communities with fresh fruits.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Title Underline */
+    .title-underline {
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background-color: #28a745;
+    }
+
+    /* Timeline Styles */
+    .timeline-container {
+        padding: 15px;
+        background: linear-gradient(to bottom, rgba(40, 167, 69, 0.05), transparent);
+        border-radius: 15px;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .timeline {
+        position: relative;
+        padding: 20px 0;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        width: 3px;
+        background: linear-gradient(to bottom, #28a745, #90ee90);
+        top: 0;
+        bottom: 0;
+        left: 30px;
+        border-radius: 3px;
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 50px;
+        opacity: 0;
+        animation: fadeInRight 0.5s ease forwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.6s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.9s; }
+
+    .timeline-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fff;
+        border: 4px solid #28a745;
+        left: 21px;
+        top: 0;
+        box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .timeline-content {
+        margin-left: 70px;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .timeline-content::before {
+        content: '';
+        position: absolute;
+        left: -10px;
+        top: 15px;
+        width: 20px;
+        height: 20px;
+        background: white;
+        transform: rotate(45deg);
+        box-shadow: -5px 5px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .timeline-content:hover {
+        transform: translateX(10px);
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.15);
+    }
+
+    .timeline-item:hover .timeline-marker {
+        transform: scale(1.2);
+        box-shadow: 0 0 0 6px rgba(40, 167, 69, 0.3);
+    }
+
+    .timeline-item::before {
+        content: attr(data-year);
+        position: absolute;
+        left: -5px;
+        top: -25px;
+        font-weight: bold;
+        color: #28a745;
+        font-size: 1.1rem;
+        background: white;
+        padding: 5px 10px;
+        border-radius: 15px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .timeline-info h4 {
+        margin-top: 0;
+        font-weight: 600;
+    }
+
+    .story-content {
+        position: relative;
+    }
+
+    .story-img {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+    }
+
+    .story-img img {
+        transition: transform 0.3s ease;
+    }
+
+    .story-img:hover img {
+        transform: scale(1.05);
+    }
+
+    .lead {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #555;
+    }
+
+    @media (max-width: 768px) {
+        .timeline::before {
+            left: 20px;
+        }
+        
+        .timeline-marker {
+            left: 13px;
+        }
+        
+        .timeline-content {
+            margin-left: 45px;
+        }
+    }
+</style>
+
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section py-5">
+        <div class="container">
+            <h2 class="text-success mb-4 text-center position-relative">Why Choose FruitWala?
+                <span class="title-underline mx-auto"></span>
+            </h2>
+            <div class="row justify-content-center g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf text-success"></i>
+                        </div>
+                        <h4>Fresh Quality</h4>
+                        <p>We source our fruits directly from trusted farmers, ensuring the highest quality and freshness.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-truck text-success"></i>
+                        </div>
+                        <h4>Fast Delivery</h4>
+                        <p>Quick and reliable delivery service to ensure your fruits arrive fresh and on time.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-hand-holding-heart text-success"></i>
+                        </div>
+                        <h4>Customer Care</h4>
+                        <p>Dedicated customer support team ready to assist you with any questions or concerns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Commitment and Contact Section -->
+    <section class="commitment-contact-section py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-between g-4">
+                <div class="col-lg-5">
+                    <div class="commitment-card">
+                        <h2 class="text-success mb-4 position-relative">Our Commitment
+                            <span class="title-underline"></span>
+                        </h2>
+                        <div class="commitment-info">
+                            <div class="commitment-item">
+                                <i class="fas fa-shield-alt text-success"></i>
+                                <div>
+                                    <h5>Quality Assurance</h5>
+                                    <p>Strict quality control on all products</p>
+                                </div>
+                            </div>
+                            <div class="commitment-item">
+                                <i class="fas fa-hand-holding-usd text-success"></i>
+                                <div>
+                                    <h5>Fair Pricing</h5>
+                                    <p>Transparent business practices and competitive prices</p>
+                                </div>
+                            </div>
+                            <div class="commitment-item">
+                                <i class="fas fa-users text-success"></i>
+                                <div>
+                                    <h5>Community Support</h5>
+                                    <p>Partnership with local farmers and communities</p>
+                                </div>
+                            </div>
+                            <div class="commitment-item">
+                                <i class="fas fa-leaf text-success"></i>
+                                <div>
+                                    <h5>Eco-Friendly</h5>
+                                    <p>Environmentally conscious packaging and practices</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="contact-card">
+                        <h2 class="text-success mb-4 position-relative">Contact Information
+                            <span class="title-underline"></span>
+                        </h2>
+                        <div class="contact-info">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt text-success"></i>
+                                <div>
+                                    <h5>Location</h5>
+                                    <p>Rajshahi, Bangladesh</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-phone text-success"></i>
+                                <div>
+                                    <h5>Phone</h5>
+                                    <p>+880 1234-567890</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-envelope text-success"></i>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p>info@fruitwala.com</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock text-success"></i>
+                                <div>
+                                    <h5>Business Hours</h5>
+                                    <p>9:00 AM - 9:00 PM (Every day)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* Why Choose Us Section Styles */
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(40, 167, 69, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .feature-icon i {
+            font-size: 2.5rem;
+        }
+
+        .feature-card h4 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* Commitment and Contact Section Styles */
+        .commitment-card, .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+
+        .commitment-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .commitment-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .commitment-item:hover {
+            transform: translateX(10px);
+            background: rgba(40, 167, 69, 0.05);
+        }
+
+        .commitment-item i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+            width: 2rem;
+            text-align: center;
+        }
+
+        .commitment-item h5 {
+            margin: 0;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .commitment-item p {
+            margin: 0.25rem 0 0;
+            color: #666;
+        }
+
+        .contact-info .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-info .info-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-info i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+        }
+
+        .contact-info h5 {
+            margin: 0;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            margin: 0.25rem 0 0;
+            color: #666;
+        }
+
+        .title-underline {
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #28a745;
+            margin-top: 15px;
+        }
+
+        h2 .title-underline {
+            margin: 15px auto 0;
+        }
+
+        @media (max-width: 768px) {
+            .commitment-card, .contact-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+
+    <!-- Call to Action -->
+    <div class="row">
+        <div class="col-12 text-center">
+            <div class="bg-success text-white p-5 rounded-3">
+                <h2 class="mb-4">Ready to Order Fresh Fruits?</h2>
+                <p class="lead mb-4">Experience the best quality fruits delivered to your doorstep.</p>
+                <a href="/" class="btn btn-light btn-lg px-4">Shop Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+    .card {
+        transition: transform 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    .lead {
+        line-height: 1.8;
+    }
+    .bg-success {
+        background-color: #28a745 !important;
+    }
+    .text-success {
+        color: #28a745 !important;
+    }
+    .border-success {
+        border-color: #28a745 !important;
+    }
+    .btn-light:hover {
+        background-color: #f8f9fa;
+        color: #28a745;
+    }
+</style>
+{% endblock body %}
