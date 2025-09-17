@@ -28,6 +28,8 @@ class Product(models.Model):
     unit = models.CharField(max_length=10, choices=UNIT_CHOICES, default='kg')
     desc = models.CharField(max_length=300)
     image = models.ImageField(upload_to='images/images')
+    rating = models.DecimalField(max_digits=3, decimal_places=1, default=0.0)
+    rating_count = models.IntegerField(default=0)
 
     def __str__(self):
         return self.product_name

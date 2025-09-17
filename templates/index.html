@@ -8,37 +8,38 @@ Home - FruitWala
 <!-- Clean Hero Section -->
 <section class="hero-section">
   <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-8 mx-auto text-center">
-        <div class="hero-content">
-          <h1 class="hero-title">
-            <span class="title-highlight">Fresh Fruits</span><br>
-            at Your Doorstep
+    <div class="row align-items-center justify-content-center">
+      <div class="col-lg-10 mx-auto text-center">
+        <div class="hero-content py-5 px-3">
+                    <h1 class="hero-title display-2 fw-bold mb-3" style="font-family:'Poppins',sans-serif; letter-spacing:1px; color:#28a745;">
+            <span class="title-highlight" style="color:#28a745; font-family:'Poppins',sans-serif;">Fresh Fruits</span><br>
+            <span style="font-family:'Poppins',sans-serif; color:#28a745; font-weight:700;">at Your Doorstep</span>
           </h1>
-          <p class="hero-subtitle">
-            Order premium-quality fruits online and have them delivered straight to your home. 
-            Experience the true taste of nature!
+          <p class="hero-subtitle lead mb-4" style="font-family:'Nunito',sans-serif; color:#fff; font-size:1.5rem; font-weight:500; text-shadow:0 2px 12px rgba(40,167,69,0.25);">
+            Order premium-quality fruits online and have them delivered straight to your home.<br>
+            <span style="color:#20c997; font-weight:600;">Experience the true taste of nature!</span>
           </p>
-          <div class="hero-buttons">
-            <a href="#portfolio" class="btn btn-primary btn-lg me-3">
+          </p>
+          <div class="hero-buttons mb-4">
+            <a href="#portfolio" class="btn btn-primary btn-lg me-3 shadow-sm" style="font-family:'Poppins',sans-serif; font-size:1.2rem;">
               <i class="fas fa-shopping-bag me-2"></i>Shop Now
             </a>
-            <a href="/about" class="btn btn-outline-success btn-lg">
+            <a href="/about" class="btn btn-outline-success btn-lg shadow-sm" style="font-family:'Poppins',sans-serif; font-size:1.2rem;">
               <i class="fas fa-info-circle me-2"></i>Learn More
             </a>
           </div>
-          <div class="hero-features">
-            <div class="feature-item">
-              <i class="fas fa-truck text-success"></i>
-              <span>Free Delivery</span>
+                    <div class="hero-features d-flex flex-wrap justify-content-center mt-4" style="gap: 5rem;">
+            <div class="feature-item d-flex align-items-center">
+              <i class="fas fa-truck text-success me-2"></i>
+              <span style="font-family: 'Nunito', sans-serif; font-size: 1.1rem; color: #20c997;">Free Delivery</span>
             </div>
-            <div class="feature-item">
-              <i class="fas fa-leaf text-success"></i>
-              <span>100% Fresh</span>
+            <div class="feature-item d-flex align-items-center">
+              <i class="fas fa-leaf text-success me-2"></i>
+              <span style="font-family: 'Nunito', sans-serif; font-size: 1.1rem; color: #20c997;">100% Fresh</span>
             </div>
-            <div class="feature-item">
-              <i class="fas fa-shield-alt text-success"></i>
-              <span>Quality Guaranteed</span>
+            <div class="feature-item d-flex align-items-center">
+              <i class="fas fa-shield-alt text-success me-2"></i>
+              <span style="font-family: 'Nunito', sans-serif; font-size: 1.1rem; color: #20c997;">Quality Guaranteed</span>
             </div>
           </div>
         </div>
@@ -70,6 +71,19 @@ Home - FruitWala
         Click 'Add to Cart' to enjoy your favorites anytime.
       </p>
       <div class="title-decoration"></div>
+      
+      <!-- Search Bar -->
+      <div class="search-container mt-4">
+        <form action="/search/" method="GET" class="search-form">
+          <div class="input-group">
+            <input type="text" class="form-control search-input" name="query" 
+                   placeholder="Search for fruits..." required>
+            <button class="btn btn-success search-btn" type="submit">
+              <i class="fas fa-search me-2"></i>Search
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
 
     {% for product, range, nSlides in allProds %}
@@ -127,12 +141,12 @@ Home - FruitWala
 <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="imageModalLabel">Product Image</h5>
+      <div class="modal-header" style="border-bottom: 2px solid rgba(40, 167, 69, 0.1);">
+        <h5 class="modal-title product-name" id="imageModalLabel" style="font-size: 1.3rem; font-weight: 600; color: #2c3e50; font-family: 'Poppins', sans-serif;"></h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body text-center">
-        <img src="" class="img-fluid" id="modalImage" alt="Product Image">
+      <div class="modal-body text-center p-0">
+        <img src="" class="img-fluid" id="modalImage" alt="Product Image" style="border-radius: 0 0 .3rem .3rem;">
       </div>
     </div>
   </div>
@@ -142,7 +156,7 @@ Home - FruitWala
 <style>
   /* Hero Section Styles */
   .hero-section {
-    padding: 120px 0 80px;
+    padding: 30px 0 20px;
     position: relative;
   }
 
@@ -157,12 +171,10 @@ Home - FruitWala
     margin-bottom: 1.5rem;
     font-family: 'Poppins', sans-serif;
     color: #28a745 !important;
-    text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
   }
 
   .title-highlight {
     color: #28a745;
-    text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
   }
 
   .hero-subtitle {
@@ -172,7 +184,6 @@ Home - FruitWala
     color: #000000;
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
-    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
     background: rgba(40, 167, 69, 0.1);
     padding: 1rem 1.5rem;
     border-radius: 10px;
@@ -235,7 +246,6 @@ Home - FruitWala
     border-radius: 20px;
     transition: all 0.3s ease;
     border: 1px solid rgba(40, 167, 69, 0.2);
-    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
   }
 
   .feature-item:hover {
@@ -256,6 +266,54 @@ Home - FruitWala
 
   .section-header {
     margin-bottom: 4rem;
+  }
+  
+  /* Search Bar Styles */
+  .search-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .search-form .input-group {
+    box-shadow: 0 5px 20px rgba(40, 167, 69, 0.2);
+    border-radius: 50px;
+    overflow: hidden;
+    background: white;
+    transition: all 0.3s ease;
+  }
+
+  .search-input {
+    border: 2px solid rgba(40, 167, 69, 0.1);
+    border-right: none;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 50px 0 0 50px !important;
+    transition: all 0.3s ease;
+  }
+
+  .search-input:focus {
+    box-shadow: none;
+    border-color: #28a745;
+  }
+
+  .search-btn {
+    padding: 12px 30px;
+    border-radius: 0 50px 50px 0 !important;
+    background: linear-gradient(45deg, #28a745, #20c997);
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .search-btn:hover {
+    background: linear-gradient(45deg, #218838, #1a9b7a);
+  }
+
+  .search-form .input-group:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
   }
 
   .section-title {
@@ -474,25 +532,93 @@ Home - FruitWala
       var cart = {};
   } else {
       cart = JSON.parse(localStorage.getItem('cart'));
-      updateCart(cart);
+  }
+  
+  // Initialize popover once
+  $('#popcart').popover({
+      html: true,
+      content: '',
+      placement: 'bottom'
+  });
+
+  // Helper function to update cart UI and storage
+  function updateCartSystem() {
+      // Update localStorage
+      localStorage.setItem('cart', JSON.stringify(cart));
+      
+      // Update quantity displays
+      for (var itemId in cart) {
+          var divId = 'div' + itemId;
+          var div = document.getElementById(divId);
+          if (div && cart[itemId][0] > 0) {
+              div.innerHTML = `
+                  <button id="minus${itemId}" class="btn btn-success minus">-</button>
+                  <span id="val${itemId}">${cart[itemId][0]}</span>
+                  <button id="plus${itemId}" class="btn btn-success plus">+</button>
+              `;
+          } else if (div) {
+              div.innerHTML = `
+                  <button id="${itemId}" class="btn btn-primary cart-btn">
+                      <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                  </button>
+              `;
+          }
+      }
+
+      // Update cart counter
+      var total = Object.values(cart).reduce((sum, item) => sum + (item[0] || 0), 0);
+      document.getElementById('cart').innerHTML = total;
+
+      // Update popover
+      updatePopover(cart);
   }
 
-  // Add to cart functionality
-  $('.divpr').on('click', 'button.cart-btn', function() {
-      var idstr = this.id.toString();
-      console.log(idstr)
+  // Initialize cart display on page load
+  $(document).ready(function() {
+      updateCartSystem();
+  });
+
+  // Function to update cart counter
+  function updateCartCounter() {
+      var cartCount = Object.values(cart).reduce((sum, item) => 
+          sum + (Array.isArray(item) ? parseInt(item[0]) : 0), 0);
+      document.getElementById('cart').innerHTML = cartCount;
+      console.log('Cart counter updated:', cartCount);
+  }
+  
+  // Add to cart functionality - use event delegation for dynamic content
+  $(document).on('click', '.divpr button.cart-btn', function() {
+      var idstr = this.id;  // This will be 'pr1', 'pr2', etc.
+      console.log('Adding to cart:', idstr);
+
       if (cart[idstr] != undefined) {
-          qty = cart[idstr][0] + 1;
+          cart[idstr][0] += 1;
       } else {
-          qty = 1;
-          name = document.getElementById('name' + idstr).innerHTML;
-          price = document.getElementById('price' + idstr).innerHTML;
-          cart[idstr] = [qty, name, price];
+          var nameElem = document.getElementById('name' + idstr);
+          var priceElem = document.getElementById('price' + idstr);
+          
+          // Try alternative ID format if needed
+          if (!nameElem || !priceElem) {
+              console.log('Trying alternative ID format');
+              nameElem = document.getElementById('namepr' + idstr.replace('pr', ''));
+              priceElem = document.getElementById('pricepr' + idstr.replace('pr', ''));
+          }
+          
+          if (nameElem && priceElem) {
+              cart[idstr] = [1, nameElem.innerHTML, priceElem.innerHTML];
+              console.log('Added new item:', cart[idstr]);
+          } else {
+              console.error('Could not find product elements');
+              return;
+          }
       }
-      updateCart(cart);
-      localStorage.setItem('cart', JSON.stringify(cart));
-      document.getElementById('cart').innerHTML = Object.keys(cart).length;
-      console.log( Object.keys(cart).length)
+      
+      updateCartSystem();
+  });
+
+  // Call initialize when page loads
+  $(document).ready(function() {
+      initializeCartState();
   });
 
   // Popover functionality
@@ -500,56 +626,125 @@ Home - FruitWala
   updatePopover(cart);
 
   function updatePopover(cart) {
-      console.log('we are inside update popover');
+      console.log('Updating popover');
       var popStr = "";
-      var popStr = popStr + "<h5>Cart Items</h5> <div class='mx-2 my-2'>";
-      var i = 1;
-      for (var item in cart) {
-          popStr = popStr + "<b>" + i + "</b>. ";
-          popStr = popStr + document.getElementById('name' + item).innerHTML.slice(0, 19) + "..." + "<b>" +cart[item][0] + "</b>"+ " Qty"  + '<br>';
-          i = i + 1;
+      var subtotal = 0;
+      
+      popStr += `<div class='card shadow rounded p-2' style='min-width:250px; max-width:320px;'>`;
+      popStr += `<h5 class='mb-3 text-center'><i class='fa-solid fa-cart-shopping me-2'></i>Cart Items</h5>`;
+      
+      if (Object.keys(cart).length === 0) {
+          popStr += `<div class='alert alert-warning text-center mb-2'>Your cart is empty!</div>`;
+      } else {
+          popStr += `<ul class='list-group mb-2'>`;
+          for (var item in cart) {
+              // Try both ID formats for name
+              var nameElem = document.getElementById('name' + item) || 
+                           document.getElementById('namepr' + item.replace('pr', ''));
+              if (nameElem) {
+                  var name = nameElem.innerHTML.slice(0, 19) + '...';
+                  var qty = cart[item][0];
+                  var price = parseInt(cart[item][2].split(' ')[0]) || 0;
+                  subtotal += qty * price;
+                  
+                  popStr += `<li class='list-group-item d-flex justify-content-between align-items-center py-2 px-1'>`;
+                  popStr += `<span class='fw-bold'>${name}</span>`;
+                  popStr += `<span class='badge bg-success rounded-pill ms-2'>Qty: ${qty}</span>`;
+                  popStr += `</li>`;
+              }
+          }
+          popStr += `</ul>`;
+          popStr += `<div class='d-flex justify-content-between align-items-center mb-2 px-2'>`;
+          popStr += `<span class='fw-bold'>Subtotal:</span><span class='fw-bold text-success'>BDT ${subtotal}</span>`;
+          popStr += `</div>`;
       }
-      popStr = popStr + "</div> <a href='/checkout'><button class='btn btn-success' id='clearCart'>Checkout</button></a>  <button class='btn btn-dark' onclick='clearCart()' id='clearCart'>Clear Cart</button>"
-      document.getElementById('popcart').setAttribute('data-content', popStr);
+      
+      popStr += `<div class='d-flex gap-2 justify-content-center mt-2'>`;
+      popStr += `<a href='/checkout'><button class='btn btn-success btn-sm px-3'>Check out</button></a>`;
+      popStr += `<button class='btn btn-outline-danger btn-sm px-3' onclick='clearCart()'>Clear Cart</button>`;
+      popStr += `</div>`;
+      popStr += `</div>`;
+      
+      // Update popover content
+      var popcartElem = document.getElementById('popcart');
+      popcartElem.setAttribute('data-content', popStr);
+      
+      // Update content if popover is currently shown
+      var popoverId = popcartElem.getAttribute('aria-describedby');
+      if (popoverId) {
+          var popoverBody = document.getElementById(popoverId)?.querySelector('.popover-body');
+          if (popoverBody) {
+              popoverBody.innerHTML = popStr;
+          }
+      }
   }
 
   function clearCart() {
-      cart = JSON.parse(localStorage.getItem('cart'));
-      for (var item in cart) {
-          document.getElementById('div' + item).innerHTML = '<button id="' + item + '" class="btn btn-primary cart-btn"><i class="fas fa-cart-plus me-2"></i>Add to Cart</button>'
+    // Get all items before clearing
+    var oldCart = cart;
+    
+    // Reset cart object and localStorage
+    cart = {};
+    localStorage.removeItem('cart');
+    
+    // Reset all product buttons to initial state
+    for (var item in oldCart) {
+      var itemId = item.replace('pr', '');
+      var divElement = document.getElementById('divpr' + itemId);
+      if (divElement) {
+        divElement.innerHTML = `
+          <button id="pr${itemId}" class="btn btn-primary cart-btn">
+            <i class="fas fa-cart-plus me-2"></i>Add to Cart
+          </button>
+        `;
       }
-      localStorage.clear();
-      cart = {};
-      updateCart(cart);
+    }
+    
+    // Hide popover if it's open
+    var $popcart = $('#popcart');
+    var wasOpen = $popcart.attr('aria-describedby') !== undefined;
+    if (wasOpen) {
+      $popcart.popover('hide');
+    }
+    
+    // Update the cart system
+    updateCartSystem();
   }
 
   function updateCart(cart) {
-      var sum = 0;
-      for (var item in cart) {
-          sum = sum + cart[item][0];
-          document.getElementById('div' + item).innerHTML = "<button id='minus" + item + "' class='btn btn-success minus'>-</button> <span id='val" + item + "'>" + cart[item][0] + "</span> <button id='plus" + item + "' class='btn btn-success plus'> + </button>";
-      }
-      localStorage.setItem('cart', JSON.stringify(cart));
-      document.getElementById('cart').innerHTML = sum;
-      console.log(cart);
+      console.log('Updating cart:', cart);
+      // Update UI for all items
+      Object.keys(cart).forEach(updateItemUI);
+      // Update cart counter and popover
+      updateCartCounter();
       updatePopover(cart);
   }
 
-  // Plus/Minus button functionality
-  $('.divpr').on("click", "button.minus", function() {
-      a = this.id.slice(7, );
-      cart['pr' + a][0] = cart['pr' + a][0] - 1;
-      cart['pr' + a][0] = Math.max(0, cart['pr' + a][0]);
-      document.getElementById('valpr' + a).innerHTML = cart['pr' + a][0];
-      updateCart(cart);
-  })
+  // Plus/Minus button functionality - use event delegation
+  $(document).on("click", ".divpr button.minus", function() {
+      var fullId = this.id;  // 'minuspr1'
+      var productId = fullId.replace('minus', '');  // 'pr1'
+      console.log('Minus clicked for:', productId);
+      
+      if (cart[productId]) {
+          cart[productId][0] = Math.max(0, parseInt(cart[productId][0]) - 1);
+          if (cart[productId][0] === 0) {
+              delete cart[productId];
+          }
+          updateCartSystem();
+      }
+  });
 
-  $('.divpr').on("click", "button.plus", function() {
-      a = this.id.slice(6, );
-      cart['pr' + a][0] = cart['pr' + a][0] + 1;
-      document.getElementById('valpr' + a).innerHTML = cart['pr' + a][0];
-      updateCart(cart);
-  })
+  $(document).on("click", ".divpr button.plus", function() {
+      var fullId = this.id;  // 'pluspr1'
+      var productId = fullId.replace('plus', '');  // 'pr1'
+      console.log('Plus clicked for:', productId);
+      
+      if (cart[productId]) {
+          cart[productId][0] = parseInt(cart[productId][0]) + 1;
+          updateCartSystem();
+      }
+  });
 
   // Smooth scrolling for anchor links
   $('a[href*="#"]').on('click', function(e) {
@@ -563,7 +758,10 @@ Home - FruitWala
   $('.view-btn').on('click', function(e) {
       e.preventDefault();
       var imageSrc = $(this).attr('href');
+      // Get the product name from the product card
+      var productName = $(this).closest('.product-card').find('.product-name').text();
       $('#modalImage').attr('src', imageSrc);
+      $('#imageModalLabel').text(productName);
   });
 </script>
 {% endblock body %}

@@ -1,0 +1,101 @@
+{% load static %}
+
+<div class="order-details">
+    <div class="customer-info mb-4">
+        <h6 class="text-muted mb-3">Customer Information</h6>
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Name:</strong> {{order.name}}</p>
+                <p><strong>Email:</strong> {{order.email}}</p>
+                <p><strong>Phone:</strong> {{order.phone}}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Address:</strong> {{order.address}}</p>
+                <p><strong>City:</strong> {{order.city}}</p>
+                <p><strong>State:</strong> {{order.state}}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-items mb-4">
+        <h6 class="text-muted mb-3">Order Items</h6>
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item_id, details in items.items %}
+                    <tr>
+                        <td>{{details.1}}</td>
+                        <td>{{details.0}}</td>
+                        <td>৳{{details.2}}</td>
+                        <td>৳{{details.0|multiply:details.2}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end"><strong>Total Amount:</strong></td>
+                        <td><strong>৳{{order.amount}}</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <div class="order-timeline">
+        <h6 class="text-muted mb-3">Order Timeline</h6>
+        <div class="timeline">
+            {% for update in updates %}
+            <div class="timeline-item">
+                <div class="timeline-marker bg-success"></div>
+                <div class="timeline-content">
+                    <h6 class="mb-0">{{update.update_desc}}</h6>
+                    <small class="text-muted">Order ID: {{order.order_id}}</small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -30px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #28a745;
+}
+
+.timeline-item:not(:last-child):before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 12px;
+    height: 100%;
+    width: 2px;
+    background: #dee2e6;
+}
+
+.timeline-content {
+    padding-left: 10px;
+}
+</style>

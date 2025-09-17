@@ -68,6 +68,16 @@
                          <div class="personal-info-grid">
                              <div class="info-item">
                                  <div class="info-icon">
+                                     <i class="fas fa-at"></i>
+                                 </div>
+                                 <div class="info-content">
+                                     <div class="info-label">Username</div>
+                                     <div class="info-value">{{ request.user.username }}</div>
+                                 </div>
+                             </div>
+                             
+                             <div class="info-item">
+                                 <div class="info-icon">
                                      <i class="fas fa-user"></i>
                                  </div>
                                  <div class="info-content">
@@ -76,7 +86,7 @@
                                          {% if request.user.first_name or request.user.last_name %}
                                              {{ request.user.first_name }} {{ request.user.last_name }}
                                          {% else %}
-                                             {{ request.user.username }}
+                                             Not specified
                                          {% endif %}
                                      </div>
                                  </div>
@@ -182,8 +192,8 @@
             </div>
             
             <div class="order-table-container">
-                <div class="table-responsive">
-                    <table class="order-table">
+                <div class="table-responsive" style="overflow-x: unset;">
+                    <table class="order-table" style="width: 100%; max-width: 1100px; margin: 0 auto;">
                         <thead>
                             <tr>
                                 <th><i class="fas fa-hashtag me-2"></i>Order ID</th>
@@ -308,6 +318,13 @@
 
                      <!-- Form Fields -->
                      <div class="row g-3">
+                         <div class="col-12 mb-3">
+                             <label for="username" class="form-label">
+                                 <i class="fas fa-at me-2"></i>Username
+                             </label>
+                             <input type="text" class="form-control" id="username" name="username" 
+                                    value="{{ request.user.username }}" placeholder="Enter your username">
+                         </div>
                          <div class="col-md-6">
                              <label for="firstName" class="form-label">
                                  <i class="fas fa-user me-2"></i>First Name
@@ -342,7 +359,11 @@
                                  <i class="fas fa-calendar me-2"></i>Date of Birth
                              </label>
                              <input type="date" class="form-control" id="dateOfBirth" name="date_of_birth" 
-                                    value="{% if request.user.profile.date_of_birth %}{{ request.user.profile.date_of_birth }}{% endif %}">
+                                    max="{{ now|date:'Y-m-d' }}"
+                                    value="{% if request.user.profile.date_of_birth %}{{ request.user.profile.date_of_birth|date:'Y-m-d' }}{% endif %}"
+                                    required
+                                    oninvalid="this.setCustomValidity('Please enter a valid date of birth')"
+                                    oninput="this.setCustomValidity('')">
                          </div>
                          <div class="col-12">
                              <label for="address" class="form-label">

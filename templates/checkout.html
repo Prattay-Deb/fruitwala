@@ -11,12 +11,9 @@
         <div class="row align-items-center">
             <div class="col-md-9">
                 <h2 class="fw-bold mb-0">Secure Checkout</h2>
-                <p class="small mb-0">
-                    <i class="fas fa-shield-alt me-2"></i> Safe and secure payment
-                </p>
             </div>
             <div class="col-md-3 text-md-end">
-                <div class="eco-badge p-2 d-inline-block">
+                <div class="eco-badge p-2 d-inline-block" style="margin-top: 18px;">
                     <i class="fas fa-leaf"></i>
                     <span class="ms-2">Plastic-free Packaging</span>
                 </div>
@@ -101,13 +98,19 @@
                         <!-- Name and Email -->
                         <div class="col-md-6">
                             <div class="form-floating">
-                                <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                                <input type="text" class="form-control" id="name" name="name" 
+                                    placeholder="Your Name" 
+                                    value="{% if user.first_name or user.last_name %}{{ user.first_name }} {{ user.last_name }}{% endif %}"
+                                    required>
                                 <label for="name">Full Name</label>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-floating">
-                                <input type="email" class="form-control" id="email" name="email" placeholder="Email" value="{{user.email}}" required>
+                                <input type="email" class="form-control" id="email" name="email" 
+                                    placeholder="Email" 
+                                    value="{{user.email}}" 
+                                    required>
                                 <label for="email">Email Address</label>
                             </div>
                         </div>
@@ -141,7 +144,10 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-floating">
-                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="Phone Number" required>
+                                <input type="tel" class="form-control" id="phone" name="phone" 
+                                    placeholder="Phone Number" 
+                                    value="{% if user.profile.phone %}{{ user.profile.phone }}{% endif %}"
+                                    required>
                                 <label for="phone">Phone Number</label>
                             </div>
                         </div>
@@ -182,7 +188,7 @@
                         </div>
                         <div class="d-flex align-items-center">
                             <i class="fas fa-shield-alt text-success me-2"></i>
-                            <span>Secure checkout with SSL</span>
+                            <span>Safe and secure payment</span>
                         </div>
                     </div>
                 </div>
@@ -355,6 +361,33 @@ document.getElementById('clearCartBtn').onclick = function() {
     .form-floating > .form-control:-webkit-autofill {
         padding-top: 1.625rem;
         padding-bottom: 0.625rem;
+    }
+    
+    /* Pre-filled form fields styling */
+    .form-floating > .form-control[value]:not([value=""]) {
+        background-color: #f8fff9;
+        border-color: #28a745;
+    }
+
+    .form-floating > .form-control[value]:not([value=""]) + label {
+        color: #28a745;
+    }
+
+    .form-floating > .form-control[value]:not([value=""]):hover {
+        background-color: #fff;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Add edit indicator */
+    .form-floating > .form-control[value]:not([value=""]) + label::after {
+        content: " (click to edit)";
+        font-size: 0.75em;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .form-floating:hover > .form-control[value]:not([value=""]) + label::after {
+        opacity: 0.7;
     }
 
     .form-floating > .form-control {

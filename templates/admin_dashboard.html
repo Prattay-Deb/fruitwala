@@ -1,0 +1,570 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - FruitWala{% endblock title %}
+
+{% block cover_img %}
+{% endblock cover_img %}
+
+{% block body %}
+<div class="container-fluid mt-5 pt-4">
+    <!-- Messages Section -->
+    {% for message in messages %}
+    <div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
+        <strong>{{message}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2">
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <a href="#products" class="list-group-item list-group-item-action active" data-bs-toggle="tab">
+                            <i class="fas fa-box me-2"></i>Products
+                        </a>
+                        <a href="#orders" class="list-group-item list-group-item-action" data-bs-toggle="tab">
+                            <i class="fas fa-shopping-cart me-2"></i>Orders
+                        </a>
+                        <a href="#add-product" class="list-group-item list-group-item-action" data-bs-toggle="tab">
+                            <i class="fas fa-plus-circle me-2"></i>Add Product
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10">
+            <div class="tab-content">
+                <!-- Products Tab -->
+                <div class="tab-pane fade show active" id="products">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Manage Products</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Image</th>
+                                            <th>Name</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Unit</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for product in products %}
+                                        <tr>
+                                            <td>
+                                                <img src="/media/{{product.image}}" alt="{{product.product_name}}" 
+                                                     class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover;">
+                                            </td>
+                                            <td>
+                                                <span class="product-name" id="name-{{product.id}}">{{product.product_name}}</span>
+                                                <input type="text" class="form-control d-none edit-field" 
+                                                       value="{{product.product_name}}" data-field="product_name">
+                                            </td>
+                                            <td>
+                                                <span class="product-category" id="category-{{product.id}}">{{product.category}}</span>
+                                                <input type="text" class="form-control d-none edit-field" 
+                                                       value="{{product.category}}" data-field="category">
+                                            </td>
+                                            <td>
+                                                <span class="product-price" id="price-{{product.id}}">{{product.price}}</span>
+                                                <input type="number" class="form-control d-none edit-field" 
+                                                       value="{{product.price}}" data-field="price">
+                                            </td>
+                                            <td>
+                                                <span class="product-unit" id="unit-{{product.id}}">{{product.unit}}</span>
+                                                <input type="text" class="form-control d-none edit-field" 
+                                                       value="{{product.unit}}" data-field="unit">
+                                            </td>
+                                            <td>
+                                                <div class="btn-group">
+                                                    <button class="btn btn-sm btn-outline-primary edit-btn" 
+                                                            data-bs-toggle="tooltip"
+                                                            data-product-id="{{product.id}}" 
+                                                            title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-success save-btn d-none" 
+                                                            data-bs-toggle="tooltip"
+                                                            data-product-id="{{product.id}}" 
+                                                            title="Save Changes">
+                                                        <i class="fas fa-save"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger delete-btn" 
+                                                            data-bs-toggle="tooltip"
+                                                            data-product-id="{{product.id}}" 
+                                                            title="Delete Product">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+
+                                <!-- Hidden form for CSRF token -->
+                                <form id="actionForm" class="d-none">
+                                    {% csrf_token %}
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="tab-pane fade" id="orders">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Order Management</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Items</th>
+                                            <th>Amount</th>
+                                            <th>Payment Status</th>
+                                            <th>Delivery Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for order in orders %}
+                                        <tr>
+                                            <td>{{order.order_id}}</td>
+                                            <td>{{order.name}}</td>
+                                            <td>{% load custom_filters %}{{order.items_json|format_order_items|truncatechars:50}}</td>
+                                            <td>৳{{order.amount}}</td>
+                                            <td>
+                                                <select class="form-select form-select-sm payment-status" 
+                                                        data-order-id="{{order.order_id}}">
+                                                    <option value="Paid" {% if order.paymentstatus == 'Paid' or not order.paymentstatus %}selected{% endif %}>
+                                                        Paid
+                                                    </option>
+                                                    <option value="Unpaid" {% if order.paymentstatus == 'Unpaid' %}selected{% endif %}>
+                                                        Unpaid
+                                                    </option>
+                                                    <option value="Failed" {% if order.paymentstatus == 'Failed' %}selected{% endif %}>
+                                                        Failed
+                                                    </option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-select form-select-sm delivery-status" 
+                                                        data-order-id="{{order.order_id}}">
+                                                    <option value="Processing" {% if order.delivery_status == 'Processing' or not order.delivery_status %}selected{% endif %}>
+                                                        Processing
+                                                    </option>
+                                                    <option value="Shipped" {% if order.delivery_status == 'Shipped' %}selected{% endif %}>
+                                                        Shipped
+                                                    </option>
+                                                    <option value="Delivered" {% if order.delivery_status == 'Delivered' %}selected{% endif %}>
+                                                        Delivered
+                                                    </option>
+                                                    <option value="Cancelled" {% if order.delivery_status == 'Cancelled' %}selected{% endif %}>
+                                                        Cancelled
+                                                    </option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-sm btn-info view-order" 
+                                                        data-order-id="{{order.order_id}}">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Product Tab -->
+                <div class="tab-pane fade" id="add-product">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Add New Product</h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST" action="{% url 'admin_add_product' %}" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Product Name</label>
+                                        <input type="text" class="form-control" name="product_name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Category</label>
+                                        <input type="text" class="form-control" name="category" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Price (৳)</label>
+                                        <input type="number" class="form-control" name="price" step="0.01" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Unit</label>
+                                        <input type="text" class="form-control" name="unit" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Description</label>
+                                    <textarea class="form-control" name="desc" rows="3" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Product Image</label>
+                                    <input type="file" class="form-control" name="image" accept="image/*" required>
+                                </div>
+                                <div class="text-end">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-plus-circle me-2"></i>Add Product
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Order Modal -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Order Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    background: linear-gradient(45deg, #28a745, #20c997) !important;
+}
+
+.list-group-item.active {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    border-color: transparent;
+}
+
+.table img {
+    border-radius: 5px;
+}
+
+.btn-group {
+    gap: 0.25rem;
+}
+
+.form-control:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.status-select {
+    min-width: 100px;
+}
+</style>
+
+<script>
+// Product Management
+$(document).ready(function() {
+    // Get CSRF token
+    const csrfToken = document.querySelector('#actionForm [name=csrfmiddlewaretoken]').value;
+
+    // Initialize tooltips
+    $('[data-bs-toggle="tooltip"]').tooltip();
+
+    // Edit Product
+    $(document).on('click', '.edit-btn', function() {
+        const row = $(this).closest('tr');
+        const productId = $(this).data('product-id');
+        
+        // Hide display spans, show edit fields
+        row.find('span.product-name, span.product-category, span.product-price, span.product-unit').addClass('d-none');
+        row.find('.edit-field').removeClass('d-none');
+        
+        // Hide edit button, show save button
+        $(this).addClass('d-none');
+        row.find('.save-btn').removeClass('d-none');
+    });
+
+    // Save Product Changes
+    $(document).on('click', '.save-btn', function() {
+        const btn = $(this);
+        const productId = btn.data('product-id');
+        const row = btn.closest('tr');
+        
+        // Collect form data
+        const data = {
+            csrfmiddlewaretoken: csrfToken,
+            product_name: row.find('.edit-field[data-field="product_name"]').val(),
+            category: row.find('.edit-field[data-field="category"]').val(),
+            price: row.find('.edit-field[data-field="price"]').val(),
+            unit: row.find('.edit-field[data-field="unit"]').val()
+        };
+
+        // Validate data
+        if (!data.product_name || !data.category || !data.price || !data.unit) {
+            showAlert('danger', 'Please fill in all fields');
+            return;
+        }
+
+        // Show loading state
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+
+        // Send update request
+        $.ajax({
+            url: `/update-product/${productId}/`,
+            method: 'POST',
+            data: data,
+            success: function(response) {
+                if (response.status === 'success') {
+                    // Update displayed values
+                    row.find('#name-' + productId).text(data.product_name).removeClass('d-none');
+                    row.find('#category-' + productId).text(data.category).removeClass('d-none');
+                    row.find('#price-' + productId).text(data.price).removeClass('d-none');
+                    row.find('#unit-' + productId).text(data.unit).removeClass('d-none');
+                    
+                    // Reset UI state
+                    row.find('.edit-field').addClass('d-none');
+                    btn.addClass('d-none');
+                    row.find('.edit-btn').removeClass('d-none');
+                    
+                    showAlert('success', 'Product updated successfully!');
+                } else {
+                    showAlert('danger', response.message || 'Error updating product');
+                }
+            },
+            error: function(xhr) {
+                let errorMsg = 'Error updating product';
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    errorMsg = response.message || errorMsg;
+                } catch (e) {}
+                showAlert('danger', errorMsg);
+            },
+            complete: function() {
+                btn.prop('disabled', false).html('<i class="fas fa-save"></i>');
+            }
+        });
+    });
+
+    // Delete Product
+    $(document).on('click', '.delete-btn', function() {
+        const btn = $(this);
+        const productId = btn.data('product-id');
+        const row = btn.closest('tr');
+        const productName = row.find('.product-name').text();
+        
+        if (confirm(`Are you sure you want to delete "${productName}"? This action cannot be undone.`)) {
+            // Show loading state
+            btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+            
+            $.ajax({
+                url: `/delete-product/${productId}/`,
+                method: 'POST',
+                data: {
+                    csrfmiddlewaretoken: csrfToken
+                },
+                success: function(response) {
+                    if (response.status === 'success') {
+                        // Animate row removal
+                        row.fadeOut(400, function() {
+                            $(this).remove();
+                            showAlert('success', `"${productName}" has been deleted successfully!`);
+                        });
+                    } else {
+                        showAlert('danger', response.message || 'Error deleting product');
+                        btn.prop('disabled', false).html('<i class="fas fa-trash"></i>');
+                    }
+                },
+                error: function(xhr) {
+                    let errorMsg = 'Error deleting product';
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        errorMsg = response.message || errorMsg;
+                    } catch (e) {}
+                    showAlert('danger', errorMsg);
+                    btn.prop('disabled', false).html('<i class="fas fa-trash"></i>');
+                }
+            });
+        }
+    });
+
+    // Update Payment Status
+    $('.payment-status').change(function() {
+        const select = $(this);
+        const orderId = select.data('order-id');
+        const status = select.val();
+        
+        $.ajax({
+            url: `/update-payment-status/${orderId}/`,
+            method: 'POST',
+            data: {
+                status: status,
+                csrfmiddlewaretoken: csrfToken
+            },
+            success: function(response) {
+                if (response.status === 'success') {
+                    showAlert('success', 'Payment status updated successfully!');
+                    // Enable/disable delivery status based on payment
+                    const deliverySelect = select.closest('tr').find('.delivery-status');
+                    if (status === 'Paid') {
+                        deliverySelect.prop('disabled', false);
+                    }
+                } else {
+                    select.val(select.data('original-value'));
+                    showAlert('danger', response.message || 'Error updating payment status');
+                }
+            },
+            error: function() {
+                select.val(select.data('original-value'));
+                showAlert('danger', 'Error updating payment status');
+            }
+        });
+    });
+
+    // Update Delivery Status
+    $('.delivery-status').change(function() {
+        const select = $(this);
+        const orderId = select.data('order-id');
+        const status = select.val();
+        
+        $.ajax({
+            url: `/update-delivery-status/${orderId}/`,
+            method: 'POST',
+            data: {
+                status: status,
+                csrfmiddlewaretoken: csrfToken
+            },
+            success: function(response) {
+                if (response.status === 'success') {
+                    showAlert('success', 'Delivery status updated successfully!');
+                } else {
+                    select.val(select.data('original-value'));
+                    showAlert('danger', response.message || 'Error updating delivery status');
+                }
+            },
+            error: function() {
+                select.val(select.data('original-value'));
+                showAlert('danger', 'Error updating delivery status');
+            }
+        });
+    });
+
+    // Store original values when dropdowns are focused
+    $('.payment-status, .delivery-status').focus(function() {
+        $(this).data('original-value', $(this).val());
+    });
+
+    // View Order Details
+    $(document).on('click', '.view-order', function() {
+        const btn = $(this);
+        const orderId = btn.data('order-id');
+        const row = btn.closest('tr');
+        
+        // Show loading state
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+        
+        $.ajax({
+            url: `/get-order-details/${orderId}/`,
+            method: 'GET',
+            success: function(response) {
+                // Format the items if response includes items_json
+                if (response.items_json) {
+                    try {
+                        const items = JSON.parse(response.items_json);
+                        let itemsHtml = '<div class="table-responsive"><table class="table">';
+                        itemsHtml += '<thead><tr><th>Product</th><th>Quantity</th><th>Price</th></tr></thead><tbody>';
+                        
+                        for (const [productId, details] of Object.entries(items)) {
+                            if (Array.isArray(details) && details.length >= 3) {
+                                const [quantity, name, price] = details;
+                                itemsHtml += `
+                                    <tr>
+                                        <td>${name}</td>
+                                        <td>${quantity}</td>
+                                        <td>৳${price}</td>
+                                    </tr>`;
+                            }
+                        }
+                        
+                        itemsHtml += '</tbody></table></div>';
+                        response = itemsHtml;
+                    } catch (e) {
+                        console.error('Error parsing items:', e);
+                    }
+                }
+                
+                $('#orderModal .modal-body').html(response);
+                $('#orderModal').modal('show');
+            },
+            error: function(xhr) {
+                let errorMsg = 'Error loading order details';
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    errorMsg = response.message || errorMsg;
+                } catch (e) {}
+                showAlert('danger', errorMsg);
+            },
+            complete: function() {
+                btn.prop('disabled', false).html('<i class="fas fa-eye"></i>');
+            }
+        });
+    });
+
+    // Helper function to show alerts with animation
+    function showAlert(type, message) {
+        // Remove existing alerts
+        $('.alert').alert('close');
+        
+        const alert = $(`
+            <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `);
+        
+        // Add alert to the page with animation
+        alert.hide().prependTo('.container-fluid').fadeIn();
+        
+        // Auto dismiss after 3 seconds
+        setTimeout(() => {
+            alert.fadeOut(400, function() {
+                $(this).alert('close');
+            });
+        }, 3000);
+    }
+});
+</script>
+{% endblock body %}

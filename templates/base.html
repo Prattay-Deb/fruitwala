@@ -33,29 +33,74 @@
 <body>
 
   <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top ">
+  <header id="header" class="fixed-top " style="position:fixed;top:0;left:0;right:0;z-index:1050;background:#111 !important;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
     <div class="container d-flex align-items-center justify-content-between">
 
       
+      <style>
+        .logo {
+          display: flex;
+          align-items: center;
+          gap: 0.8rem;
+          text-decoration: none;
+          transition: all 0.3s ease;
+        }
+        
+        .logo img {
+          height: 45px;
+          width: auto;
+          filter: drop-shadow(0 2px 4px rgba(40, 167, 69, 0.2));
+        }
+        
+        .logo-text {
+          font-family: 'Poppins', sans-serif;
+          font-weight: 600;
+          font-size: 1.8rem;
+          color: #28a745;  /* Bootstrap success color */
+          letter-spacing: 0.5px;
+          margin: 0;
+          text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+          transition: all 0.3s ease;
+        }
 
-<a href="/" class="logo"><img src="{% static 'images/logo1.png' %}" alt="Fruitwala Logo" class="img-fluid"> Fruitwala</a>
+        .logo:hover {
+          transform: translateY(-2px);
+        }
 
+        .logo:hover .logo-text {
+          color: #20c997;  /* Lighter shade of success color */
+          text-shadow: 1px 1px 4px rgba(40, 167, 69, 0.2);
+        }
+      </style>
+
+      <a href="/" class="logo">
+        <img src="{% static 'images/logo1.png' %}" alt="Fruitwala Logo" class="img-fluid">
+        <span class="logo-text">Fruitwala</span>
+      </a>
 
       <nav id="navbar" class="navbar">
         <ul>
-          <li><a class="nav-link scrollto active" href="/">Home</a></li>
-        
-          <li><a class="nav-link scrollto" href="/about">About</a></li>
-          <li><a class="nav-link scrollto" href="/checkout">Checkout</a></li>
-          <li><a class="nav-link scrollto" href="/profile">My Profile<i class="fa-regular fa-square-user"></i> </a></li>
+          <li><a class="nav-link scrollto {% if request.path == '/' %}active{% endif %}" href="/">Home</a></li>
+          <li><a class="nav-link scrollto {% if request.path == '/about' %}active{% endif %}" href="/about">About</a></li>
+          <li><a class="nav-link scrollto {% if request.path == '/checkout' or request.path == '/checkout/' %}active{% endif %}" href="/checkout">Check out</a></li>
+          <li><a class="nav-link scrollto {% if request.path == '/profile' %}active{% endif %}" href="/profile">My Profile<i class="fa-regular fa-square-user"></i> </a></li>
+          
+          {% if request.user.is_staff %}
+          <li><a class="nav-link scrollto {% if request.path == '/admin-dashboard' %}active{% endif %}" href="/admin-dashboard">
+            <i class="fas fa-user-shield me-1"></i>Admin Dashboard
+          </a></li>
+          {% endif %}
 
           <button type="button" class="nav-link scrollto bg-danger p-3 m-2 text-white" id="popcart" data-container="body" data-toggle="popover" data-placement="bottom" data-html="true" ><i class="fa-solid fa-cart-shopping"></i>  Cart (<span id="cart">0</span>)
+          <script>
+            // Initialize cart counter when page loads
+            document.addEventListener('DOMContentLoaded', function() {
+                var cart = JSON.parse(localStorage.getItem('cart') || '{}');
+                var cartCount = Object.values(cart).reduce((sum, item) => sum + (Array.isArray(item) ? item[0] : 0), 0);
+                document.getElementById('cart').innerHTML = cartCount;
+            });
+          </script>
           </button>
-
-
-
-
-
 
           {% if request.user.is_authenticated %}
           <li><a  class="nav-link scrollto" href="/auth/logout/">Logout <i class="fa-solid fa-right-from-bracket"></i>
@@ -138,7 +183,7 @@
   </main><!-- End #main -->
 
   <!-- ======= Footer ======= -->
-  <footer id="footer">
+  <footer id="footer" style="border-top: 2px solid #e0e0e0;">
 
     <div class="footer-top">
       <div class="container">
@@ -151,7 +196,7 @@
             </h3>
             <p>
               Fresh Fruits at Your Doorstep.<br><br>
-              <strong>Phone:</strong> +880 11111 111111<br>
+              <strong>Phone:</strong> +880 1234-567890<br>
               <strong>Email:</strong> support@fruitwala.com<br>
             </p>
           </div>

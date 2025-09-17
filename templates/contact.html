@@ -1,83 +1,193 @@
 {% extends 'base.html' %}
 {% block title %}Contact Us{% endblock title %}
+{% block cover_img %}{% endblock cover_img %}
 {% block body %}
-<h1 class="text-center">Contact Us</h1>
 
-<div class="container mt-2">
-    {% for message in messages %}
+<!-- Contact Section -->
+<section class="contact-section py-5">
+    <div class="container">
+        <!-- Header Section -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <h1 class="display-4 fw-bold text-success mb-3">Get in Touch</h1>
+                <p class="lead text-muted">We'd love to hear from you! Send us a message and we'll respond as soon as possible.</p>
+                <div class="title-decoration bg-success mx-auto"></div>
+            </div>
+        </div>
 
-    <div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
-      <strong>{{message}}</strong>
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        {% for message in messages %}
+        <div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
+            <strong>{{message}}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+
+        <div class="row justify-content-center">
+            <!-- Contact Form -->
+            <div class="col-md-8">
+                <div class="contact-form-card">
+                    <h3 class="text-success mb-4">Send us a Message</h3>
+                    <form action="/contact" method="post">
+                        {% csrf_token %}
+                        
+                        <div class="form-group mb-4">
+                            <label class="form-label">Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-user text-success"></i>
+                                </span>
+                                <input type="text" class="form-control" id="name" name="name" required placeholder="Enter your name">
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-envelope text-success"></i>
+                                </span>
+                                <input type="email" class="form-control" id="email" name="email" value="{{user.email}}" required placeholder="Enter your email">
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="form-label">Phone Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-phone text-success"></i>
+                                </span>
+                                <input type="number" class="form-control" id="pnumber" name="pnumber" required placeholder="Enter your phone number">
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="form-label">How Can We Help You?</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-message text-success"></i>
+                                </span>
+                                <textarea class="form-control" id="desc" name="desc" rows="4" required placeholder="Type your message here..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-    {% endfor %}
-<div class="row">
+</section>
 
-    <div class="col-md-4"></div>
-    <div class="col-md-4">
+<!-- Custom Styles -->
+<style>
+    .contact-section {
+        padding-top: 100px;
+        padding-bottom: 80px;
+        background-color: #f8f9fa;
+    }
 
-        <form action="/contact" method="post">
-          {% csrf_token %}
-          <br />
-      
-          <label for="name">Full Name</label>
-          <div class="form-group">
-            <input
-              type="text"
-              class="form-control p-2"
-              id="name"
-              name="name"
-              required
-            />
-          </div>
-          <label for="email">Email</label>
-          <div class="form-group">
-            <input
-              type="email"
-              class="form-control p-2"
-              id="email"
-              name="email"
-              value="{{user.email}}"
-              required
-            />
-          </div>
-          <label for="pass1">How Can i Help You?</label>
-          <div class="form-group">
-            <textarea
-              type="text"
-              class="form-control p-2"
-              id="desc"
-              name="desc"
-              required> </textarea>
-          </div>
+    .title-decoration {
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(45deg, #28a745, #20c997);
+        margin-top: 1.5rem;
+        border-radius: 2px;
+    }
 
-          <label for="pnumber">Phone Number</label>
-          <div class="form-group">
-            <input
-              type="number"
-              class="form-control p-2"
-              id="pnumber"
-              name="pnumber"
-              required
-            />
-          </div>
-          <br />
-          <button type="submit" class="btn btn-dark">Submit</button>
-      
-         
-          <br />
-          <br />
-          <br />
-        </form>
+    .contact-info-card, .contact-form-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        height: 100%;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
 
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+    }
 
+    .contact-item:last-child {
+        margin-bottom: 0;
+    }
 
-    </div>
-    <div class="col-md-4"></div>
-</div>
+    .icon-box {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        border-radius: 50%;
+        background: rgba(40, 167, 69, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+    }
 
+    .icon-box i {
+        color: #28a745;
+        font-size: 1.2rem;
+    }
 
+    .info h5 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.1rem;
+        color: #2c3e50;
+    }
 
+    .info p {
+        margin: 0;
+        color: #6c757d;
+        line-height: 1.6;
+    }
 
-</div>
+    .form-control {
+        padding: 0.75rem 1rem;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+    }
+
+    .form-control:focus {
+        box-shadow: none;
+        border-color: #28a745;
+    }
+
+    .input-group-text {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        padding: 0.75rem 1rem;
+    }
+
+    .btn-success {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+        padding: 15px 30px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .contact-section {
+            padding-top: 80px;
+        }
+
+        .contact-info-card {
+            margin-bottom: 2rem;
+        }
+    }
+</style>
 {% endblock body %}

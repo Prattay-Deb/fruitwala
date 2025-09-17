@@ -7,6 +7,214 @@ from django.conf import settings
 import json
 
 # Create your views here.
+from django.contrib.admin.views.decorators import staff_member_required
+from django.http import JsonResponse
+from django.core.files.storage import default_storage
+from django.views.decorators.http import require_POST
+import json
+
+@staff_member_required
+def admin_dashboard(request):
+    products = Product.objects.all().order_by('-id')
+    orders = Orders.objects.all().order_by('-order_id')  # Changed from timestamp to order_id
+    context = {
+        'products': products,
+        'orders': orders
+    }
+    return render(request, 'admin_dashboard.html', context)
+
+@staff_member_required
+@require_POST
+def admin_add_product(request):
+    try:
+        product = Product(
+            product_name=request.POST['product_name'],
+            category=request.POST['category'],
+            price=request.POST['price'],
+            unit=request.POST['unit'],
+            desc=request.POST['desc']
+        )
+        
+        if 'image' in request.FILES:
+            image = request.FILES['image']
+            image_path = f'images/{image.name}'
+            default_storage.save(image_path, image)
+            product.image = image_path
+            
+        product.save()
+        messages.success(request, 'Product added successfully!')
+        
+    except Exception as e:
+        messages.error(request, f'Error adding product: {str(e)}')
+    
+    return redirect('admin_dashboard')
+
+@staff_member_required
+@require_POST
+def update_product(request, product_id):
+    try:
+        # Get the product or return 404
+        product = Product.objects.get(id=product_id)
+        
+        # Validate required fields
+        required_fields = ['product_name', 'category', 'price', 'unit']
+        for field in required_fields:
+            if not request.POST.get(field):
+                return JsonResponse({
+                    'status': 'error',
+                    'message': f'{field.replace("_", " ").title()} is required'
+                }, status=400)
+        
+        # Validate price is numeric and positive
+        try:
+            price = float(request.POST['price'])
+            if price <= 0:
+                return JsonResponse({
+                    'status': 'error',
+                    'message': 'Price must be greater than 0'
+                }, status=400)
+        except ValueError:
+            return JsonResponse({
+                'status': 'error',
+                'message': 'Price must be a valid number'
+            }, status=400)
+        
+        # Update product fields
+        product.product_name = request.POST['product_name']
+        product.category = request.POST['category']
+        product.price = price
+        product.unit = request.POST['unit']
+        
+        # Save changes
+        product.save()
+        
+        return JsonResponse({
+            'status': 'success',
+            'message': 'Product updated successfully'
+        })
+    except Product.DoesNotExist:
+        return JsonResponse({
+            'status': 'error',
+            'message': 'Product not found'
+        }, status=404)
+    except Exception as e:
+        return JsonResponse({
+            'status': 'error',
+            'message': f'Error updating product: {str(e)}'
+        }, status=500)
+
+@staff_member_required
+@require_POST
+def delete_product(request, product_id):
+    try:
+        # Get the product or return 404
+        product = Product.objects.get(id=product_id)
+        
+        # Store product name for the response
+        product_name = product.product_name
+        
+        # Delete the product image if it exists
+        if product.image:
+            try:
+                default_storage.delete(product.image.path)
+            except Exception as e:
+                # Log the error but continue with product deletion
+                print(f"Error deleting image for product {product_id}: {str(e)}")
+        
+        # Delete the product
+        product.delete()
+        
+        return JsonResponse({
+            'status': 'success',
+            'message': f'Product "{product_name}" has been deleted successfully'
+        })
+    except Product.DoesNotExist:
+        return JsonResponse({
+            'status': 'error',
+            'message': 'Product not found'
+        }, status=404)
+    except Exception as e:
+        return JsonResponse({
+            'status': 'error',
+            'message': f'Error deleting product: {str(e)}'
+        }, status=500)
+
+@staff_member_required
+@require_POST
+def update_order_status(request, order_id):
+    try:
+        order = Orders.objects.get(order_id=order_id)
+        status = request.POST.get('status')
+        if status in ['Pending', 'Shipped', 'Delivered']:
+            order.status = status
+            order.save()
+            
+            # Create order update
+            update = OrderUpdate(
+                order_id=order_id,
+                update_desc=f"Order {status}",
+                status=status
+            )
+            update.save()
+            
+            return JsonResponse({'status': 'success'})
+    except Orders.DoesNotExist:
+        return JsonResponse({'status': 'error', 'message': 'Order not found'}, status=404)
+    except Exception as e:
+        return JsonResponse({'status': 'error', 'message': str(e)}, status=500)
+
+@staff_member_required
+def get_order_details(request, order_id):
+    try:
+        order = Orders.objects.get(order_id=order_id)
+        updates = OrderUpdate.objects.filter(order_id=order_id)
+        items = json.loads(order.items_json)
+        
+        context = {
+            'order': order,
+            'updates': updates,
+            'items': items
+        }
+        return render(request, 'order_details.html', context)
+    except Orders.DoesNotExist:
+        return JsonResponse({'status': 'error', 'message': 'Order not found'}, status=404)
+
+def search(request):
+    query = request.GET.get('query', '')
+    if query:
+        # Search in product name, category, and description
+        products = Product.objects.filter(
+            product_name__icontains=query) | Product.objects.filter(
+            category__icontains=query) | Product.objects.filter(
+            desc__icontains=query)
+        
+        # Format products for template
+        allProds = []
+        if products:
+            # Group products by category
+            categories = {}
+            for product in products:
+                if product.category not in categories:
+                    categories[product.category] = []
+                categories[product.category].append(product)
+            
+            # Create slides for each category
+            for category, prods in categories.items():
+                n = len(prods)
+                nSlides = n // 4 + ceil((n / 4) - (n // 4))
+                allProds.append([prods, range(1, nSlides), nSlides])
+    else:
+        allProds = []
+    
+    # Return only necessary data for template
+    # Cart is handled by JavaScript/localStorage
+    params = {
+        'allProds': allProds,
+        'query': query,
+        'title': f'Search results for: {query}' if query else 'Search'
+    }
+    return render(request, "index.html", params)
+
 def index(request):
 
     allProds = []
@@ -117,6 +325,16 @@ def profile(request):
         profile, created = UserProfile.objects.get_or_create(user=currentuser)
         
         # Update user fields
+        new_username = request.POST.get('username', '').strip()
+        
+        # Check if username is changed and available
+        if new_username and new_username != currentuser.username:
+            from django.contrib.auth.models import User
+            if User.objects.filter(username=new_username).exclude(id=currentuser.id).exists():
+                messages.error(request, "This username is already taken. Please choose another one.")
+                return redirect('/profile')
+            currentuser.username = new_username
+            
         currentuser.first_name = request.POST.get('first_name', '')
         currentuser.last_name = request.POST.get('last_name', '')
         currentuser.email = request.POST.get('email', '')
@@ -124,7 +342,24 @@ def profile(request):
         
         # Update profile fields
         profile.phone = request.POST.get('phone', '')
-        profile.date_of_birth = request.POST.get('date_of_birth') or None
+        
+        # Handle date of birth with validation
+        dob = request.POST.get('date_of_birth')
+        if dob:
+            from datetime import datetime
+            try:
+                # Parse and validate the date
+                dob_date = datetime.strptime(dob, '%Y-%m-%d').date()
+                if dob_date > datetime.now().date():
+                    messages.error(request, "Date of birth cannot be in the future")
+                    return redirect('/profile')
+                profile.date_of_birth = dob_date
+            except ValueError:
+                messages.error(request, "Invalid date format for date of birth")
+                return redirect('/profile')
+        else:
+            profile.date_of_birth = None
+            
         profile.address = request.POST.get('address', '')
         profile.bio = request.POST.get('bio', '')
         

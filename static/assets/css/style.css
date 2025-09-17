@@ -2,6 +2,7 @@
 body {
   font-family: "Open Sans", sans-serif;
   color: #444444;
+  padding-top: 70px; /* Space for fixed navbar */
 }
 
 a {
@@ -60,14 +61,21 @@ h6 {
 /*--------------------------------------------------------------
 # Header
 --------------------------------------------------------------*/
+/* Fixed black navbar */
 #header {
   transition: all 0.5s;
-  z-index: 997;
-  padding: 20px 0;
+  z-index: 1050;
+  padding: 4px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #111 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 #header .logo {
-  font-size: 30px;
+  font-size: 22px;
   margin: 0;
   padding: 0;
   line-height: 1;
@@ -81,13 +89,13 @@ h6 {
 }
 
 #header .logo img {
-  max-height: 40px;
+  max-height: 26px;
 }
 
 #header.header-scrolled,
 #header.header-inner-pages {
-  background: rgba(0, 0, 0, 0.9);
-  padding: 12px 0;
+  background: #111 !important;
+  padding: 10px 0;
 }
 
 /*--------------------------------------------------------------
@@ -114,7 +122,7 @@ h6 {
 
 .navbar>ul>li {
   white-space: nowrap;
-  padding: 10px 0 10px 24px;
+  padding: 4px 0 4px 14px;
 }
 
 .navbar a,
@@ -124,8 +132,8 @@ h6 {
   justify-content: space-between;
   font-family: "Poppins", sans-serif;
   color: #fff;
-  font-size: 15px;
-  padding: 0 4px;
+  font-size: 13px;
+  padding: 0 2px;
   white-space: nowrap;
   transition: 0.3s;
   letter-spacing: 0.4px;
